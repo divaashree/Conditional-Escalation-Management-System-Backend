@@ -7,7 +7,11 @@ const issueRoutes = require("./routes/issueRoutes");
 const app = express();
 
 app.use(cors({ origin: "*" }));
-app.use(express.json()); // <-- MUST EXIST
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Conditional Escalation Management Backend Running 🚀");
+});
 
 app.get("/api/health", (req, res) => {
   res.send("Backend running");
